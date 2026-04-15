@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Дерево пороков: Мертвые души</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,700;1,400&display=swap');
+
+        body {
+            margin: 0;
+            padding: 0;
+            background: radial-gradient(circle at center, #2c2c2e 0%, #111112 100%);
+            font-family: 'Cormorant Garamond', serif;
+            color: #e0d6c8;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .container {
+            position: relative;
+            width: 1000px;
+            height: 700px;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 2.5rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: #d4af37;
+            text-shadow: 2px 2px 5px rgba(0,0,0,0.8);
+            margin-top: 20px;
+            position: absolute;
+            width: 100%;
+            top: 0;
+            z-index: 10;
+        }
+
+        svg {
+            width: 100%;
+            height: 100%;
+            filter: drop-shadow(0px 10px 15px rgba(0,0,0,0.5));
+        }
+
+        .branch {
+            fill: none;
+            stroke: #4a3525;
+            stroke-linecap: round;
+            transition: all 0.3s ease;
+        }
+
+        .trunk {
+            fill: #3b2818;
+            stroke: #24160c;
+            stroke-width: 2;
+        }
+
+        .node {
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .node circle {
+            transition: all 0.3s ease;
+            stroke: #111;
+            stroke-width: 3;
+        }
+
+        .node:hover circle {
+            stroke: #d4af37;
+            stroke-width: 5;
+            filter: brightness(1.2);
+        }
+
+        .node text {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: bold;
+            font-size: 18px;
+            fill: #fff;
+            text-anchor: middle;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+            pointer-events: none;
+        }
+
+        /* Информационная панель */
+        #info-panel {
+            position: absolute;
+            bottom: 30px;
+            left: 50px;
+            width: 350px;
+            background: rgba(20, 20, 22, 0.9);
+            border: 2px solid #d4af37;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.7);
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.4s ease;
+            pointer-events: none;
+        }
+
+        #info-panel.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        #info-title {
+            color: #d4af37;
+            font-size: 1.8rem;
+            margin: 0 0 10px 0;
+            border-bottom: 1px solid #4a3525;
+            padding-bottom: 5px;
+        }
+
+        #info-vice {
+            color: #ff6b6b;
+            font-style: italic;
+            font-size: 1.2rem;
+            margin: 0 0 10px 0;
+        }
+
+        #info-desc {
+            font-size: 1.1rem;
+            line-height: 1.4;
+            color: #ccc;
+        }
+
+        .roots {
+            font-size: 16px;
+            fill: #888;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Дерево пороков</h1>
+        
+        <svg viewBox="0 0 1000 700">
+            <!-- Корни -->
+            <path class="branch" stroke-width="8" d="M 500 650 Q 450 680 400 690" />
+            <path class="branch" stroke-width="10" d="M 500 650 Q 500 680 500 700" />
+            <path class="branch" stroke-width="8" d="M 500 650 Q 550 680 600 690" />
+            <text x="400" y="685" class="roots">Алчность</text>
+            <text x="560" y="685" class="roots">Лицемерие</text>
+
+            <!-- Ствол -->
+            <path class="trunk" d="M 460 650 Q 480 400 490 200 L 510 200 Q 520 400 540 650 Z" />
+
+            <!-- Ветви к помещикам -->
+            <path class="branch" stroke-width="14" d="M 485 500 Q 300 450 250 400" /> <!-- Манилов -->
+            <path class="branch" stroke-width="12" d="M 515 450 Q 700 400 750 350" /> <!-- Коробочка -->
+            <path class="branch" stroke-width="10" d="M 490 350 Q 250 300 200 200" /> <!-- Ноздрев -->
+            <path class="branch" stroke-width="8" d="M 510 280 Q 700 220 780 150" /> <!-- Собакевич -->
+            <path class="branch" stroke-width="6" d="M 500 200 Q 500 100 500 80" />  <!-- Плюшкин -->
+
+            <!-- Узлы (Персонажи) -->
+            
+            <!-- Чичиков (Ствол) -->
+            <g class="node" data-id="chichikov">
+                <circle cx="500" cy="550" r="45" fill="#4a3525" />
+                <text x="500" y="555">Чичиков</text>
+            </g>
+
+            <!-- Манилов -->
+            <g class="node" data-id="manilov">
+                <circle cx="250" cy="400" r="40" fill="#a88c96" />
+                <text x="250" y="405">Манилов</text>
+            </g>
+
+            <!-- Коробочка -->
+            <g class="node" data-id="korobochka">
+                <circle cx="750" cy="350" r="35" fill="#a89a5e" />
+                <text x="750" y="355">Коробочка</text>
+            </g>
+
+            <!-- Ноздрев -->
+            <g class="node" data-id="nozdrev">
+                <circle cx="200" cy="200" r="40" fill="#9e4242" />
+                <text x="200" y="205">Ноздрев</text>
+            </g>
+
+            <!-- Собакевич -->
+            <g class="node" data-id="sobakevich">
+                <circle cx="780" cy="150" r="45" fill="#52392c" />
+                <text x="780" y="155">Собакевич</text>
+            </g>
+
+            <!-- Плюшкин -->
+            <g class="node" data-id="plyushkin">
+                <circle cx="500" cy="80" r="30" fill="#4d5448" />
+                <text x="500" y="85">Плюшкин</text>
+            </g>
+        </svg>
+
+        <!-- Инфо-панель -->
+        <div id="info-panel">
+            <h2 id="info-title">Имя</h2>
+            <p id="info-vice">Порок</p>
+            <p id="info-desc">Описание</p>
+        </div>
+    </div>
+
+    <script>
+        // База данных персонажей и их пороков
+        const characters = {
+            chichikov: {
+                name: "Павел Иванович Чичиков",
+                vice: "Стяжательство, приспособленчество",
+                desc: "Ствол дерева. Многоликий делец, питающийся от корней алчности. Он не имеет собственного лица, являясь зеркалом для каждого помещика, к которому приезжает. Символ капиталистического порока и пустоты."
+            },
+            manilov: {
+                name: "Манилов",
+                vice: "Праздность и бесплодная мечтательность",
+                desc: "Самая нижняя ветвь. Сладкая пустота, сентиментальность и полное отсутствие реального дела. У него еще живы человеческие чувства, но они абсолютно бесполезны."
+            },
+            korobochka: {
+                name: "Настасья Петровна Коробочка",
+                vice: "Мелочная скупость, «дубинноголовость»",
+                desc: "Вторая ступень деградации. Душа заперта в сундуке с хламом и копейками. Узкий кругозор, подозрительность и страх продешевить."
+            },
+            nozdrev: {
+                name: "Ноздрёв",
+                vice: "Безудержная ложь, авантюризм, разгул",
+                desc: "Разрушительная энергия без цели. Человек-хаос, меняющий всё на всё. В нем нет ни капли моральной ответственности, дружба для него — пустой звук."
+            },
+            sobakevich: {
+                name: "Михаил Семенович Собакевич",
+                vice: "Грубый материализм, мизантропия, чревоугодие",
+                desc: "Мощная, но мертвая ветвь. Человек-медведь, видящий в других только мошенников. Душа плотно замурована в телесной оболочке и тяге к наживе."
+            },
+            plyushkin: {
+                name: "Степан Плюшкин",
+                vice: "Абсолютная скупость, духовная смерть",
+                desc: "Вершина дерева пороков. «Прореха на человечестве». Полная утрата человеческого облика, связей с семьей и миром ради бессмысленного накопительства гниющего мусора."
+            }
+        };
+
+        const nodes = document.querySelectorAll('.node');
+        const infoPanel = document.getElementById('info-panel');
+        const titleEl = document.getElementById('info-title');
+        const viceEl = document.getElementById('info-vice');
+        const descEl = document.getElementById('info-desc');
+
+        nodes.forEach(node => {
+            node.addEventListener('mouseenter', (e) => {
+                const id = node.getAttribute('data-id');
+                const data = characters[id];
+                
+                titleEl.textContent = data.name;
+                viceEl.textContent = "Грех: " + data.vice;
+                descEl.textContent = data.desc;
+
+                infoPanel.classList.add('visible');
+            });
+
+            node.addEventListener('mouseleave', () => {
+                infoPanel.classList.remove('visible');
+            });
+        });
+    </script>
+</body>
+</html>
